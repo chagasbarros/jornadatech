@@ -2,8 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { syncUser } from "@/lib/auth";
-import { homePath } from "@/lib/journey";
+import { landingPath, syncUser } from "@/lib/auth";
 import { emailSchema, verifyCodeSchema } from "@/lib/validation/login";
 import { firstIssue, type ActionResult } from "@/lib/steps";
 
@@ -46,7 +45,7 @@ export async function verifyCode(input: {
   }
 
   const user = await syncUser({ id: data.user.id, email: data.user.email });
-  redirect(homePath(user));
+  redirect(landingPath(user));
 }
 
 export async function signOut() {
