@@ -21,6 +21,7 @@ for (const path of [
   "/canvas",
   "/action-plan",
   "/dashboard",
+  "/admin",
 ]) {
   test(`${path} redireciona para /login sem sessão`, async ({ page }) => {
     await page.goto(path);

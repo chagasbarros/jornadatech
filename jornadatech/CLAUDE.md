@@ -30,6 +30,7 @@ Carreira e um plano de ação salvos no painel.
 - `DATABASE_URL`: pooler do Supabase (porta 6543) — usado pela aplicação.
 - `DIRECT_URL`: conexão direta/session pooler (porta 5432) — usado pelas migrations.
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- `ADMIN_EMAILS`: emails dos coordenadores com acesso a `/admin`, separados por vírgula.
 - Toda mudança de esquema vai em `prisma/schema.prisma` + migration. Nunca alterar o banco manualmente.
 - Manter `.env.example` atualizado ao adicionar variáveis. Nunca commitar `.env`.
 
@@ -37,7 +38,8 @@ Carreira e um plano de ação salvos no painel.
 
 - `lib/prisma.ts` — singleton do PrismaClient. Único lugar que instancia o client.
 - `lib/supabase/server.ts` — client do Supabase por requisição (`@supabase/ssr`). Não há client no navegador: todo acesso ao Supabase passa por Server Actions.
-- `lib/auth.ts` — `requireUser()` e `requireStep(step)` (ver Autorização e Jornada).
+- `lib/auth.ts` — `requireUser()`, `requireStep(step)` e `requireAdmin()` (ver Autorização e Jornada).
+- `lib/admin/` — acesso (`access.ts`, funções puras) e consultas agregadas do painel (`reports.ts`).
 - `lib/journey.ts` — regras de navegação da jornada (funções puras, testadas).
 - `lib/steps.ts` — `journeyUpdate()` (avança `currentStep`/`completedAt`) e `ActionResult`.
 - `lib/career/catalog.ts` — catálogo único de perfis e competências, derivado de
@@ -81,6 +83,15 @@ Carreira e um plano de ação salvos no painel.
 - Todas as tabelas do schema `public` têm **RLS habilitado sem policies**, para bloquear a
   Data API do Supabase. Incluir isso em cada migration que cria tabela.
 - Nunca importar Prisma, `lib/auth.ts` ou segredos em Client Components.
+
+## Painel da coordenação (`/admin`)
+
+- O coordenador entra pelo mesmo `/login` (OTP). É admin quem tem o email em `ADMIN_EMAILS`;
+  após o login vai para `/admin` (`landingPath()`), os alunos seguem para a jornada.
+- `requireAdmin()` em **toda** página, Server Action e Route Handler de `/admin` — o layout
+  sozinho não protege. Quem não é admin recebe 404 (não revela que o painel existe).
+- O painel mostra dados agregados; coordenadores ficam fora das contagens. Consultas em
+  `lib/admin/`, nunca nos componentes. Dados individuais de alunos só com necessidade clara (LGPD).
 
 ## Backend: Server Actions vs Route Handlers
 

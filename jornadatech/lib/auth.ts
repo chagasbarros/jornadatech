@@ -1,9 +1,10 @@
 import "server-only";
 import { cache } from "react";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { prisma } from "./prisma";
 import { createSupabaseServerClient } from "./supabase/server";
-import { stepRedirect, type Step } from "./journey";
+import { homePath, stepRedirect, type Step } from "./journey";
+import { isAdminEmail } from "./admin/access";
 
 /** Usuário do Supabase validado no servidor, ou null. */
 export const getAuthUser = cache(async () => {
@@ -40,4 +41,20 @@ export async function requireStep(step: Step) {
   const target = stepRedirect(user, step);
   if (target) redirect(target);
   return user;
+}
+
+/**
+ * requireUser() + email em ADMIN_EMAILS. Quem não é admin recebe 404, para não
+ * revelar que o painel existe. Chamar em toda página, Server Action e Route
+ * Handler de /admin — o layout sozinho não protege as páginas.
+ */
+export const requireAdmin = cache(async () => {
+  const user = await requireUser();
+  if (!isAdminEmail(user.email)) notFound();
+  return user;
+});
+
+/** Para onde o usuário vai ao entrar: /admin para coordenadores, senão a jornada. */
+export function landingPath(user: Parameters<typeof homePath>[0] & { email: string }) {
+  return isAdminEmail(user.email) ? "/admin" : homePath(user);
 }
