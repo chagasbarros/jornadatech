@@ -92,6 +92,13 @@ Carreira e um plano de ação salvos no painel.
   sozinho não protege. Quem não é admin recebe 404 (não revela que o painel existe).
 - O painel mostra dados agregados; coordenadores ficam fora das contagens. Consultas em
   `lib/admin/`, nunca nos componentes. Dados individuais de alunos só com necessidade clara (LGPD).
+- Indicadores: seção 1 de `docs/dados-disponiveis-por-setor.pdf` (perfil das turmas,
+  competências, uso para o currículo, percepção do aluno). `lib/admin/reports.ts` carrega os
+  alunos sem email/id; `lib/admin/coordination.ts` calcula tudo (funções puras, testadas).
+  Filtros por curso, semestre e perfil na URL (`?curso=&semestre=&perfil=`), validados no servidor.
+- Anonimização: número de grupo com menos de `MIN_GROUP` (3) alunos sai como "—"; textos livres
+  em ordem alfabética, sem email/id, com curso/semestre só em turmas com 3+ alunos, e ocultos
+  quando o filtro reúne menos de 3 alunos.
 
 ## Backend: Server Actions vs Route Handlers
 
