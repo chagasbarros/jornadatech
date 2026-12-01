@@ -16,7 +16,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Tech Career Canvas",
+  title: "Jornada Tech",
   description:
     "Descubra a distância entre suas competências atuais e a carreira de tecnologia que você quer seguir.",
 };
