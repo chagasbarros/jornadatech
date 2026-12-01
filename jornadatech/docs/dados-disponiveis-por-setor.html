@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dados disponíveis por setor · Jornada Tech</title>
+<!--
+  Fonte de docs/dados-disponiveis-por-setor.pdf (A4 retrato).
+  Para regenerar o PDF, imprima no Chromium/Edge com fundo, sem cabeçalho e rodapé:
+  msedge --headless --no-pdf-header-footer --print-to-pdf=dados-disponiveis-por-setor.pdf dados-disponiveis-por-setor.html
+  Ao mudar o painel /admin ou o banco, atualizar este arquivo e regenerar o PDF.
+-->
+<style>
+@page { size: A4; margin: 16mm 17mm 16mm 17mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; color: #123F45; background: #fff;
+  font-family: "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  font-size: 10.6pt; line-height: 1.5;
+}
+.kicker { font-size: 9pt; font-weight: 700; letter-spacing: .08em; color: #0B5A48; text-transform: uppercase; }
+h1 { margin: 2px 0 4px; font-size: 25pt; line-height: 1.15; color: #123F45; }
+.lead { margin: 0; color: #456A70; }
+.rule { height: 3px; background: #0B5A48; margin: 12px 0 16px; }
+.box {
+  border-left: 4px solid #4A4165; background: #F6F5F1; border-radius: 4px;
+  padding: 10px 14px; margin: 0 0 14px;
+}
+.box p { margin: 0; }
+.box p + p { margin-top: 6px; }
+.band {
+  border-radius: 6px; color: #fff; padding: 7px 14px; margin: 20px 0 10px;
+  font-size: 14pt; font-weight: 700; break-after: avoid;
+}
+.band small { font-size: 9.5pt; font-weight: 400; opacity: .85; }
+.green { background: #0B5A48; }
+.purple { background: #4A4165; }
+.slate { background: #456A70; }
+h3 { margin: 12px 0 4px; font-size: 11pt; color: #0B5A48; break-after: avoid; }
+h3 .note { font-size: 8.5pt; font-weight: 600; color: #F58E52; }
+ul { margin: 0; padding-left: 18px; }
+li { margin: 2px 0; break-inside: avoid; }
+li::marker { color: #0B5A48; }
+.tag {
+  display: inline-block; font-size: 7.5pt; font-weight: 700; letter-spacing: .03em;
+  color: #0B5A48; background: #E3EEEA; border-radius: 99px; padding: 0 6px;
+  vertical-align: 1px; margin-left: 4px; white-space: nowrap;
+}
+.section { break-inside: auto; }
+h3 + ul { break-before: avoid; }
+.limits { break-inside: avoid; }
+.limits li b { color: #4A4165; }
+.foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #D7DDD8; font-size: 8.5pt; color: #456A70; }
+</style>
+</head>
+<body>
+
+<div class="kicker">Jornada Tech · Projeto de extensão</div>
+<h1>Dados disponíveis por setor</h1>
+<p class="lead">O que o banco de dados atual permite extrair para a coordenação do curso, a direção da
+instituição e o núcleo de extensão. Atualizado em dezembro de 2026.</p>
+<div class="rule"></div>
+
+<div class="box">
+  <p><b>De onde vêm os dados:</b> cadastro e progresso do aluno, etapa "Quem sou eu" (curso, semestre,
+  motivação, áreas de curiosidade), perfil profissional escolhido, autoavaliação de 0 a 5 por competência,
+  Canvas de Carreira, metas do plano de ação, questionário de fechamento e as participações já
+  registradas no sorteio do Evento Conexão. A compatibilidade e as lacunas não ficam gravadas, mas são
+  recalculadas a partir das notas e do catálogo de competências.</p>
+  <p><b>Cursos atendidos:</b> Análise e Desenvolvimento de Sistemas (ADS, 5 semestres), Sistemas de
+  Informação (SI, 8 semestres) e Ciência da Computação (CC, 8 semestres). Cada curso oferece 8 carreiras,
+  20 no total (algumas são comuns a mais de um curso).</p>
+</div>
+
+<div class="box">
+  <p><b>Onde consultar:</b> os itens marcados com <span class="tag">NO PAINEL</span> já aparecem no painel da
+  coordenação (<b>/admin</b>), sem precisar consultar o banco. O coordenador entra pelo mesmo login dos
+  alunos (código por email) e só tem acesso se o seu email estiver autorizado na configuração do sistema.
+  O painel tem filtros por curso, semestre e perfil profissional. Os demais itens dependem de uma
+  extração sob demanda.</p>
+</div>
+
+<div class="band green">1. Coordenação do curso <small>· foco pedagógico</small></div>
+
+<h3>Perfil das turmas</h3>
+<ul>
+  <li>Quantos alunos há por semestre (1º ao 5º em ADS; 1º ao 8º em SI e CC). <span class="tag">NO PAINEL</span></li>
+  <li>Quais áreas despertam curiosidade, no geral e por semestre. <span class="tag">NO PAINEL</span></li>
+  <li>Qual perfil profissional os alunos escolhem, entre as 8 carreiras do seu curso, também por semestre. <span class="tag">NO PAINEL</span></li>
+  <li>Se o interesse muda ao longo do curso: o perfil escolhido no 1º semestre contra o do último. <span class="tag">NO PAINEL</span></li>
+  <li>Comparação entre cursos: os mesmos indicadores com o filtro de curso. <span class="tag">NO PAINEL</span></li>
+</ul>
+
+<h3>Competências <span class="note">· o dado mais forte para a coordenação</span></h3>
+<ul>
+  <li>Nota média de cada competência, no geral, por perfil e por semestre (com os filtros). <span class="tag">NO PAINEL</span></li>
+  <li>Competências com maior lacuna: as que mais aparecem na trilha sugerida. <span class="tag">NO PAINEL</span></li>
+  <li>Competências técnicas contra comportamentais: em qual grupo os alunos se sentem mais fracos. <span class="tag">NO PAINEL</span></li>
+  <li>Compatibilidade média com o perfil escolhido, por semestre. Se ela sobe ao longo do curso, é um indício
+  de que o curso está desenvolvendo as competências. <span class="tag">NO PAINEL</span></li>
+  <li>Quantos alunos estão abaixo do mínimo (nível 3). O catálogo atual tem 182 competências, com nomes
+  próprios de cada carreira (por exemplo, "Controle de versão com Git" e "Bancos de dados relacionais e
+  SQL"); por isso o painel mostra as 10 com mais alunos abaixo do mínimo e a tabela completa, em vez de
+  uma lista fixa de competências básicas. <span class="tag">NO PAINEL</span></li>
+</ul>
+
+<h3>Uso para o currículo</h3>
+<ul>
+  <li>Lacunas recorrentes que podem orientar monitorias, oficinas, disciplinas optativas ou cursos de
+  extensão, com o tipo de ação que o sistema mais recomenda (curso, projeto ou prática). <span class="tag">NO PAINEL</span></li>
+  <li>Competências que os alunos acrescentam por conta própria no Canvas, além das sugeridas. <span class="tag">NO PAINEL</span></li>
+  <li>Objetivos profissionais e metas escritos pelos alunos (texto livre, para leitura qualitativa),
+  exibidos de forma anônima. <span class="tag">NO PAINEL</span></li>
+</ul>
+
+<h3>Percepção do aluno <span class="note">· só para quem concluiu após a atualização do questionário</span></h3>
+<ul>
+  <li>Se as competências sugeridas fazem sentido (Sim / Em parte / Não), o que mostra se o catálogo está
+  alinhado à realidade do curso. <span class="tag">NO PAINEL</span></li>
+  <li>Clareza sobre o próximo passo na carreira (1 a 5). <span class="tag">NO PAINEL</span></li>
+</ul>
+
+<div class="band purple">2. Direção da instituição <small>· foco institucional</small></div>
+
+<h3>Alcance e engajamento</h3>
+<ul>
+  <li>Total de alunos cadastrados <span class="tag">NO PAINEL</span> e evolução por dia ou semana (data de cadastro).</li>
+  <li>Taxa de conclusão: quantos começaram e quantos chegaram ao fim. <span class="tag">NO PAINEL</span></li>
+  <li>Em que etapa os alunos param (funil das 5 etapas). <span class="tag">NO PAINEL</span></li>
+  <li>Tempo médio entre o cadastro e a conclusão.</li>
+  <li>Alcance por curso (ADS, SI e CC).</li>
+</ul>
+
+<h3>Resultado para o aluno</h3>
+<ul>
+  <li>Quantas metas de carreira foram criadas, quantas são de curto e quantas de médio prazo.</li>
+  <li>Percentual de metas marcadas como concluídas.</li>
+  <li>Quantos alunos personalizaram as metas, em vez de só aceitar as sugeridas.</li>
+</ul>
+
+<h3>Satisfação e reputação <span class="note">· só para quem concluiu após a atualização do questionário</span></h3>
+<ul>
+  <li>Satisfação média (1 a 5).</li>
+  <li>NPS (0 a 10), com a proporção de promotores e detratores. É um indicador conhecido, fácil de
+  apresentar à direção.</li>
+</ul>
+
+<h3>Eventos</h3>
+<ul>
+  <li>Participação no sorteio do Evento Conexão, realizado em 26/10/2026, que mostra a capacidade de
+  mobilizar alunos. O sorteio foi desativado depois do evento: não gera novas participações, mas as já
+  registradas continuam no banco.</li>
+</ul>
+
+<div class="band green">3. Núcleo de extensão <small>· foco no projeto</small></div>
+
+<h3>Comprovação do projeto</h3>
+<ul>
+  <li>Número de alunos atendidos e jornadas concluídas <span class="tag">NO PAINEL</span>, e período de atividade.</li>
+  <li>Volume de produção: Canvas preenchidos, metas criadas, autoavaliações feitas.</li>
+  <li>Evolução do uso ao longo do tempo, para relatórios de extensão.</li>
+  <li>Alcance em três cursos (ADS, SI e CC), que mostra a expansão do projeto.</li>
+</ul>
+
+<h3>Impacto</h3>
+<ul>
+  <li>Clareza sobre o próximo passo depois da jornada (1 a 5): é o indicador mais direto de impacto. <span class="tag">NO PAINEL</span></li>
+  <li>Próxima ação declarada pelo aluno (texto livre), boa para citar como depoimento anônimo.</li>
+  <li>Metas concluídas entre os alunos que voltaram ao painel.</li>
+</ul>
+
+<h3>Melhoria contínua</h3>
+<ul>
+  <li>Etapa apontada como mais difícil, com o funil de abandono como contraprova.</li>
+  <li>Aderência das sugestões (Sim / Em parte / Não), para revisar a curadoria das competências. <span class="tag">NO PAINEL</span></li>
+  <li>Recomendação a um colega, que indica o potencial de expansão para outros cursos.</li>
+</ul>
+
+<div class="band slate">Limitações para deixar claras na apresentação</div>
+<ul class="limits">
+  <li><b>Não há campo de turma.</b> Há curso (ADS, SI ou CC) e semestre, mas não turma, turno ou campus;
+  alunos do mesmo curso e semestre em turmas diferentes aparecem juntos.</li>
+  <li><b>Não há dados demográficos</b> (idade, gênero, turno), nem histórico de acessos além da data de
+  cadastro e da última atualização de cada etapa.</li>
+  <li><b>O questionário só vale a partir da sua atualização.</b> Clareza, aderência, etapa difícil e NPS
+  só existem para quem concluiu depois dela. Antes, havia apenas a nota de 1 a 5 e a próxima ação,
+  ambas opcionais.</li>
+  <li><b>A autoavaliação é percepção do próprio aluno,</b> não uma medição. Convém dizer "os alunos se
+  avaliam abaixo de X", e não "os alunos não sabem X".</li>
+  <li><b>Metas concluídas</b> só aparecem se o aluno voltar ao painel para marcá-las.</li>
+  <li><b>Prazos das metas são texto livre</b> ("1 semana", "até dezembro"), então não dá para calcular
+  prazos vencidos.</li>
+  <li><b>Mudanças no catálogo de competências:</b> o id de cada competência vem do seu nome. Se um nome
+  mudar, as notas antigas deixam de ser contadas. A curadoria anterior (6 perfis, só ADS) não é
+  comparável com a atual.</li>
+  <li><b>Privacidade (LGPD):</b> os relatórios precisam ser agregados e anônimos. No painel, qualquer
+  número calculado sobre um grupo com menos de 3 alunos aparece como "—". Os textos livres não mostram
+  email nem identificação, vêm em ordem alfabética, só indicam curso e semestre em turmas com 3 ou mais
+  alunos e ficam ocultos quando o filtro reúne menos de 3 alunos.</li>
+</ul>
+
+<div class="foot">Jornada Tech · Levantamento das informações disponíveis no banco de dados atual, sem números consolidados.</div>
+
+</body>
+</html>
