@@ -203,7 +203,8 @@ A pasta [`docs/`](docs) reúne a documentação do projeto (não use `public/` p
 - [Identidade visual](docs/identidade_visual_plano_de_carreira_ads.md)
 - [Template do email de código de acesso](docs/template-email-otp.md)
 - [Dados disponíveis por setor](docs/dados-disponiveis-por-setor.pdf): o que o banco permite
-  extrair para a coordenação do curso, a direção da instituição e o núcleo de extensão
+  extrair para a coordenação do curso, a direção da instituição e o núcleo de extensão, e o que
+  já aparece no painel `/admin` (fonte em [HTML](docs/dados-disponiveis-por-setor.html))
 - [Pôster do sorteio do Evento Conexão](docs/poster-sorteio-evento-conexao.pdf) (histórico)
 - [Projeto integrador de Fundamentos em Análise e Projeto de Sistemas](docs/projeto-integrador/Projeto-Integrador-Jornada-Tech.pdf)
   e o [deck da apresentação](docs/projeto-integrador/Jornada-Tech-Apresentacao.pptx)
